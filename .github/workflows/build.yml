@@ -21,10 +21,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      #- name: Build and push image
+      #  run: |
+      #    OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+      #    IMAGE="ghcr.io/${OWNER}/my-first-app:v1"
+      #    echo "Building and pushing: $IMAGE"
+      #    docker build -t "$IMAGE" .
+      #    docker push "$IMAGE"
       - name: Build and push image
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          IMAGE="ghcr.io/${OWNER}/my-first-app:v1"
-          echo "Building and pushing: $IMAGE"
-          docker build -t "$IMAGE" .
-          docker push "$IMAGE"
+          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+          IMAGE_V1="ghcr.io/${OWNER}/my-first-app:v1"
+          IMAGE_SHA="ghcr.io/${OWNER}/my-first-app:${SHORT_SHA}"
+          echo "Pushing: $IMAGE_V1 and $IMAGE_SHA"
+          docker build -t "$IMAGE_V1" -t "$IMAGE_SHA" .
+          docker push "$IMAGE_V1"
+          docker push "$IMAGE_SHA"

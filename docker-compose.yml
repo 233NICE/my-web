@@ -1,0 +1,8 @@
+services: 
+  web:
+    image: ghcr.io/233nice/my-first-app:v1
+    ports: 
+      - "8088:80"
+    environment: 
+      APP_ENV: "production"
+      APP_TITLE: "ops-lab-day9"
