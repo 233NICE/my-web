@@ -1,8 +1,8 @@
-services: 
+services:
   web:
-    image: ghcr.io/233nice/my-first-app:v1
-    ports: 
-      - "8088:80"
-    environment: 
-      APP_ENV: "production"
-      APP_TITLE: "ops-lab-day9"
+    image: "ghcr.io/233nice/my-first-app:${APP_TAG:?APP_TAG is missing in .env}"
+    ports:
+      - "${HOST_PORT:-8088}:80"
+    environment:
+      APP_ENV: "${APP_ENV:-dev}"
+      APP_VERSION: "${APP_TAG}"
